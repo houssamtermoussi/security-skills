@@ -8,6 +8,7 @@ from security_audit.scanners.dependencies import scan_dependencies
 from security_audit.scanners.secrets import scan_secrets
 from security_audit.scanners.sensitive_files import scan_sensitive_files
 from security_audit.scanners.insecure_config import scan_insecure_config
+from security_audit.scanners.web_security import scan_web_security
 
 SCANNERS = [
     ("secrets", scan_secrets),
@@ -15,6 +16,7 @@ SCANNERS = [
     ("sensitive_files", scan_sensitive_files),
     ("dependencies", scan_dependencies),
     ("insecure_config", scan_insecure_config),
+    ("web_security", scan_web_security),
 ]
 
 

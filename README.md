@@ -1,20 +1,21 @@
 # security-skills
 
-Toolkit Python d’**audit sécurité défensif** + skill Cursor réutilisable dans tes projets.
+Toolkit Python d’**audit sécurité défensif pour applications web** + skill Cursor réutilisable.
 
 Commande principale : **`thtest`**
 
 ## Ce que ça fait
 
-Lance plusieurs scanners automatisés puis génère un **rapport d’audit** (Markdown + JSON) :
+Scanne le code d’une **app web** (front + back) puis génère un **rapport d’audit** (Markdown + JSON) :
 
-| Scanner | Rôle |
-|---------|------|
+| Scanner | Rôle (focus web) |
+|---------|------------------|
+| `web_security` | XSS, SQLi, CSRF, cookies, headers, open redirect, SSRF, JWT, upload, CORS… |
 | `secrets` | Clés API, tokens, mots de passe, clés privées |
-| `dangerous_patterns` | `eval`/`exec`, pickle, `shell=True`, sinks XSS, `curl \| sh` |
+| `dangerous_patterns` | `eval`/`exec`, sinks DOM XSS, PHP inject, `shell=True` |
 | `sensitive_files` | `.env`, PEM, keystores, credentials |
 | `dependencies` | Manifests + `pip-audit` / `npm audit` si dispo |
-| `insecure_config` | DEBUG, CORS `*`, TLS verify off, Docker privileged |
+| `insecure_config` | DEBUG, CORS `*`, cookies Secure/HttpOnly, HSTS, Docker privileged |
 
 ## Installation
 
@@ -30,14 +31,14 @@ pip install pip-audit bandit
 ## Usage
 
 ```bash
-# audit du dossier courant
+# audit d’une app web (dossier courant)
 thtest . -o reports
 
-# audit d’un autre projet
-thtest /chemin/vers/projet -o /chemin/vers/projet/reports --basename mon-audit
+# audit d’un autre projet web
+thtest /chemin/vers/app-web -o /chemin/vers/app-web/reports --basename mon-audit
 
-# un seul scanner
-thtest . --scanner secrets
+# scanners web seulement
+thtest . --scanner web_security --scanner insecure_config
 
 # échouer (exit 1) dès qu’il y a du high+
 thtest . --fail-on high
@@ -65,7 +66,7 @@ thtest tests/fixtures/vulnerable_sample -o reports --basename fixture-audit --st
 - Projet : `.cursor/skills/security-audit/SKILL.md`
 - Personnel (tous tes projets) : skill `security-audit` dans ton Agent Store
 
-Demande à l’agent : *« lance thtest / un security audit sur ce projet »* — il doit exécuter `thtest` et te résumer le rapport.
+Demande à l’agent : *« lance thtest / un security audit web sur ce projet »* — il doit exécuter `thtest` et te résumer le rapport.
 
 ## Étendre
 

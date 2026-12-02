@@ -13,7 +13,7 @@ from security_audit.scanners import SCANNERS, run_all_scanners
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="thtest",
-        description="Run defensive security scanners and produce an audit report.",
+        description="Defensive security audit for web applications (OWASP-oriented scanners + report).",
     )
     parser.add_argument(
         "target",

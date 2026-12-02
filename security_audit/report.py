@@ -11,11 +11,12 @@ def render_markdown(report: AuditReport) -> str:
     counts = report.counts_by_severity()
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
-        "# Security Audit Report",
+        "# Web Application Security Audit",
         "",
         f"- **Target**: `{report.target}`",
         f"- **Generated**: {now}",
         f"- **Total findings**: {len(report.findings)}",
+        f"- **Focus**: web apps (XSS, SQLi, CSRF, cookies, headers, SSRF, auth…)",
         "",
         "## Summary",
         "",

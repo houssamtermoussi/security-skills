@@ -71,6 +71,41 @@ CONFIG_RULES: list[tuple[str, Severity, str, re.Pattern[str], str]] = [
         re.compile(r"(?i)network_mode\s*:\s*['\"]?host['\"]?"),
         "Prefer bridge/user-defined networks over host networking.",
     ),
+    (
+        "SESSION_COOKIE_SECURE disabled",
+        Severity.HIGH,
+        "CWE-614",
+        re.compile(r"SESSION_COOKIE_SECURE\s*=\s*False"),
+        "Set SESSION_COOKIE_SECURE = True behind HTTPS.",
+    ),
+    (
+        "SESSION_COOKIE_HTTPONLY disabled",
+        Severity.HIGH,
+        "CWE-1004",
+        re.compile(r"SESSION_COOKIE_HTTPONLY\s*=\s*False"),
+        "Keep session cookies HttpOnly to reduce XSS impact.",
+    ),
+    (
+        "HSTS / SECURE_SSL_REDIRECT disabled",
+        Severity.MEDIUM,
+        "CWE-319",
+        re.compile(r"(?i)(?:SECURE_SSL_REDIRECT|SECURE_HSTS_SECONDS)\s*=\s*(?:False|0)\b"),
+        "Enable HTTPS redirect and HSTS in production.",
+    ),
+    (
+        "Express trust proxy / cookie parser misconfig smell",
+        Severity.LOW,
+        "CWE-16",
+        re.compile(r"(?i)app\.set\(\s*['\"]trust proxy['\"]\s*,\s*true\s*\)"),
+        "Only trust proxy if behind a known reverse proxy; document hop count.",
+    ),
+    (
+        "Flask app.secret_key hardcoded",
+        Severity.CRITICAL,
+        "CWE-798",
+        re.compile(r"(?i)app\.secret_key\s*=\s*['\"][^'\"]+['\"]"),
+        "Load web framework secrets from environment / secret manager.",
+    ),
 ]
 
 

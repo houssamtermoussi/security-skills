@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "security-audit"
-version = "0.1.0"
-description = "Defensive Python security scanners and audit report generator"
+version = "0.2.0"
+description = "Defensive web application security audit toolkit (thtest) — OWASP-oriented scanners + Cursor skill"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
