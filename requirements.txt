@@ -1,0 +1,6 @@
+# Core (stdlib only for the audit runner itself)
+# Optional integrations — install for richer scans:
+bandit>=1.7.0
+pip-audit>=2.7.0
+PyYAML>=6.0
+rich>=13.0.0

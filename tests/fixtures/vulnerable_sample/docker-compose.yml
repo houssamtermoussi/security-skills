@@ -1,0 +1,5 @@
+services:
+  web:
+    image: app:latest
+    privileged: true
+    network_mode: host

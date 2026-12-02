@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "security-audit"
+version = "0.1.0"
+description = "Defensive Python security scanners and audit report generator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+full = ["bandit>=1.7.0", "pip-audit>=2.7.0", "rich>=13.0.0"]
+
+[project.scripts]
+thtest = "security_audit.cli:main"
+security-audit = "security_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["security_audit*"]

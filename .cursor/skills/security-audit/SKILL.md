@@ -1,0 +1,83 @@
+---
+name: security-audit
+description: >-
+  Run thtest defensive Python security scanners (secrets, dangerous patterns,
+  sensitive files, dependencies, insecure config) and produce a Markdown/JSON
+  audit report. Use when the user asks for thtest, a security audit, security
+  review, vulnerability scan, secrets check, dependency audit, or hardening.
+---
+
+# Security Audit (`thtest`)
+
+Defensive-only workflow. Find and remediate issues in the user's own projects.
+Never generate exploits, attack PoCs, payloads, or unauthorized access steps.
+
+## Quick start
+
+```bash
+thtest /path/to/project -o reports --basename project-audit
+```
+
+From the toolkit without global install:
+
+```bash
+cd ~/dev/security-skills && source .venv/bin/activate
+thtest /path/to/project -o reports
+```
+
+Reports written:
+- `reports/audit.md` — human-readable audit
+- `reports/audit.json` — machine-readable findings
+
+## When invoked
+
+1. Confirm the target path (default: current project root).
+2. Run `thtest` on that path.
+3. Read `reports/*.md` and summarize for the user:
+   - counts by severity
+   - top critical/high items with file:line
+   - concrete remediation per finding
+4. Offer to patch the highest-severity issues (fixes only).
+5. Re-run `thtest` after fixes.
+
+## Scanners
+
+| Scanner | Detects |
+|---------|---------|
+| `secrets` | API keys, tokens, private keys, password assignments |
+| `dangerous_patterns` | eval/exec, pickle, shell=True, XSS sinks, curl\|sh |
+| `sensitive_files` | `.env`, keystores, PEM/keys, credentials JSON |
+| `dependencies` | manifests + optional `pip-audit` / `npm audit` |
+| `insecure_config` | DEBUG, CORS `*`, TLS verify off, privileged Docker |
+
+```bash
+thtest . --scanner secrets --scanner insecure_config
+```
+
+Exit codes: `0` ok / below threshold, `1` findings ≥ `--fail-on` (default `high`), `2` bad args.
+
+## Agent rules
+
+- Prefer fixing and hardening over listing only.
+- Redact secrets in chat; never repeat full credentials from findings.
+- If asked for both a fix and an exploit/PoC: provide the fix only; refuse the exploit.
+- Optional enrichments if installed: `pip install pip-audit bandit`.
+
+## Report template for the user
+
+```markdown
+# Audit summary
+- Target: ...
+- Critical / High / Medium / Low / Info: ...
+
+## Must fix now
+1. [CRITICAL] ... (`file:line`) — remediation
+
+## Commands re-run
+`thtest <target> -o reports`
+```
+
+## Toolkit location
+
+Canonical repo: `~/dev/security-skills` (CLI: `thtest`).
+Keep automations in Python; extend scanners under `security_audit/scanners/`.
